@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .remember-forgot a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .remember-forgot a:hover {
+            color: #764ba2;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 6px;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .signup-link a:hover {
+            color: #764ba2;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success {
+            color: #27ae60;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Container -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-header">
+            <h1>Welcome Back</h1>
+            <p>Login to your account</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    placeholder="Enter your email" 
+                    required
+                >
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Enter your password" 
+                    required
+                >
+                <div class="error" id="passwordError"></div>
+            </div>
+
+            <div class="remember-forgot">
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember" style="margin: 0;">Remember me</label>
+                </div>
+                <a href="#" id="forgotLink">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+
+            <div class="success" id="successMessage">Login successful!</div>
+        </form>
+
+        <div class="signup-link">
+            Don't have an account? <a href="#" id="signupLink">Sign up here</a>
+        </div>
+    </div>
+
+    <!-- Signup Container -->
+    <div class="login-container" id="signupContainer" style="display: none;">
+        <div class="login-header">
+            <h1>Create Account</h1>
+            <p>Sign up to get started</p>
+        </div>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="signupEmail">Email Address (Gmail required)</label>
+                <input 
+                    type="email" 
+                    id="signupEmail" 
+                    name="email" 
+                    placeholder="your.email@gmail.com" 
+                    required
+                >
+                <div class="error" id="signupEmailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input 
+                    type="password" 
+                    id="signupPassword" 
+                    name="password" 
+                    placeholder="At least 6 characters" 
+                    required
+                >
+                <div class="error" id="signupPasswordError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    name="confirmPassword" 
+                    placeholder="Confirm your password" 
+                    required
+                >
+                <div class="error" id="confirmPasswordError"></div>
+            </div>
+
+            <button type="submit" class="login-btn">Sign Up</button>
+
+            <div class="success" id="signupSuccessMessage">Account created successfully!</div>
+            <div class="error" id="signupGeneralError"></div>
+        </form>
+
+        <div class="signup-link">
+            Already have an account? <a href="#" id="loginLink">Login here</a>
+        </div>
+    </div>
+
+    <script>
+        // Get all DOM elements
+        const loginContainer = document.getElementById('loginContainer');
+        const signupContainer = document.getElementById('signupContainer');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const successMessage = document.getElementById('successMessage');
+
+        const signupEmailInput = document.getElementById('signupEmail');
+        const signupPasswordInput = document.getElementById('signupPassword');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const signupEmailError = document.getElementById('signupEmailError');
+        const signupPasswordError = document.getElementById('signupPasswordError');
+        const confirmPasswordError = document.getElementById('confirmPasswordError');
+        const signupSuccessMessage = document.getElementById('signupSuccessMessage');
+        const signupGeneralError = document.getElementById('signupGeneralError');
+
+        const signupLink = document.getElementById('signupLink');
+        const loginLink = document.getElementById('loginLink');
+        const forgotLink = document.getElementById('forgotLink');
+
+        // Switch to Signup Form
+        signupLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            loginContainer.style.display = 'none';
+            signupContainer.style.display = 'block';
+            signupForm.reset();
+            clearSignupErrors();
+        });
+
+        // Switch to Login Form
+        loginLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            signupContainer.style.display = 'none';
+            loginContainer.style.display = 'block';
+            loginForm.reset();
+            clearLoginErrors();
+        });
+
+        // Signup Form Submission
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            clearSignupErrors();
+
+            let isValid = true;
+
+            // Email validation - must be Gmail
+            const signupEmailValue = signupEmailInput.value.trim();
+            const gmailRegex = /^[^\s@]+@gmail\.com$/;
+            if (!signupEmailValue) {
+                signupEmailError.textContent = 'Email is required';
+                signupEmailError.style.display = 'block';
+                isValid = false;
+            } else if (!gmailRegex.test(signupEmailValue)) {
+                signupEmailError.textContent = 'Please use a valid Gmail address (example@gmail.com)';
+                signupEmailError.style.display = 'block';
+                isValid = false;
+            }
+
+            // Check if email already exists
+            const existingUsers = JSON.parse(localStorage.getItem('users')) || [];
+            if (existingUsers.some(user => user.email === signupEmailValue)) {
+                signupEmailError.textContent = 'This Gmail is already registered';
+                signupEmailError.style.display = 'block';
+                isValid = false;
+            }
+
+            // Password validation
+            const signupPasswordValue = signupPasswordInput.value;
+            if (!signupPasswordValue) {
+                signupPasswordError.textContent = 'Password is required';
+                signupPasswordError.style.display = 'block';
+                isValid = false;
+            } else if (signupPasswordValue.length < 6) {
+                signupPasswordError.textContent = 'Password must be at least 6 characters';
+                signupPasswordError.style.display = 'block';
+                isValid = false;
+            }
+
+            // Confirm password validation
+            const confirmPasswordValue = confirmPasswordInput.value;
+            if (!confirmPasswordValue) {
+                confirmPasswordError.textContent = 'Please confirm your password';
+                confirmPasswordError.style.display = 'block';
+                isValid = false;
+            } else if (signupPasswordValue !== confirmPasswordValue) {
+                confirmPasswordError.textContent = 'Passwords do not match';
+                confirmPasswordError.style.display = 'block';
+                isValid = false;
+            }
+
+            // If valid, save user
+            if (isValid) {
+                const newUser = {
+                    email: signupEmailValue,
+                    password: signupPasswordValue
+                };
+                
+                existingUsers.push(newUser);
+                localStorage.setItem('users', JSON.stringify(existingUsers));
+
+                signupSuccessMessage.style.display = 'block';
+                console.log('Account created for:', signupEmailValue);
+
+                setTimeout(() => {
+                    signupForm.reset();
+                    signupContainer.style.display = 'none';
+                    loginContainer.style.display = 'block';
+                    signupSuccessMessage.style.display = 'none';
+                }, 2000);
+            }
+        });
+
+        // Login Form Submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            clearLoginErrors();
+
+            let isValid = true;
+
+            // Email validation
+            const emailValue = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailValue) {
+                emailError.textContent = 'Email is required';
+                emailError.style.display = 'block';
+                isValid = false;
+            } else if (!emailRegex.test(emailValue)) {
+                emailError.textContent = 'Please enter a valid email';
+                emailError.style.display = 'block';
+                isValid = false;
+            }
+
+            // Password validation
+            const passwordValue = passwordInput.value;
+            if (!passwordValue) {
+                passwordError.textContent = 'Password is required';
+                passwordError.style.display = 'block';
+                isValid = false;
+            }
+
+            // Check credentials against registered users
+            if (isValid) {
+                const users = JSON.parse(localStorage.getItem('users')) || [];
+                const user = users.find(u => u.email === emailValue && u.password === passwordValue);
+
+                if (user) {
+                    // Save logged-in user to localStorage
+                    localStorage.setItem('loggedInUser', emailValue);
+                    successMessage.style.display = 'block';
+                    console.log('Login successful for:', emailValue);
+                    
+                    setTimeout(() => {
+                        loginForm.reset();
+                        successMessage.style.display = 'none';
+                        // Redirect to NEWS BUSTER page
+                        window.location.href = 'newsbuster.html';
+                    }, 1500);
+                } else {
+                    passwordError.textContent = 'Email or password is incorrect';
+                    passwordError.style.display = 'block';
+                }
+            }
+        });
+
+        // Forgot Password
+        forgotLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Please sign up first if you haven\'t already. Forgot password feature coming soon!');
+        });
+
+        // Real-time validation for signup
+        signupEmailInput.addEventListener('blur', function() {
+            const gmailRegex = /^[^\s@]+@gmail\.com$/;
+            if (this.value && !gmailRegex.test(this.value)) {
+                signupEmailError.textContent = 'Please use a valid Gmail address';
+                signupEmailError.style.display = 'block';
+            } else {
+                signupEmailError.style.display = 'none';
+            }
+        });
+
+        signupPasswordInput.addEventListener('blur', function() {
+            if (this.value && this.value.length < 6) {
+                signupPasswordError.textContent = 'Password must be at least 6 characters';
+                signupPasswordError.style.display = 'block';
+            } else {
+                signupPasswordError.style.display = 'none';
+            }
+        });
+
+        confirmPasswordInput.addEventListener('blur', function() {
+            if (this.value && signupPasswordInput.value !== this.value) {
+                confirmPasswordError.textContent = 'Passwords do not match';
+                confirmPasswordError.style.display = 'block';
+            } else {
+                confirmPasswordError.style.display = 'none';
+            }
+        });
+
+        // Real-time validation for login
+        emailInput.addEventListener('blur', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (this.value && !emailRegex.test(this.value)) {
+                emailError.textContent = 'Please enter a valid email';
+                emailError.style.display = 'block';
+            } else {
+                emailError.style.display = 'none';
+            }
+        });
+
+        // Helper functions to clear errors
+        function clearLoginErrors() {
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+        }
+
+        function clearSignupErrors() {
+            signupEmailError.style.display = 'none';
+            signupPasswordError.style.display = 'none';
+            confirmPasswordError.style.display = 'none';
+            signupGeneralError.style.display = 'none';
+        }
+    </script>
+</body>
+</html>

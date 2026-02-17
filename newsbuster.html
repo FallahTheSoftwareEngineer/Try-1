@@ -565,8 +565,8 @@
 
                 <!-- Navigation Tabs -->
                 <div class="feed-nav">
-                    <button class="nav-btn active" onclick="switchFeed('myNews')">📝 My News</button>
-                    <button class="nav-btn" onclick="switchFeed('globalFeed')">🌍 Global Feed</button>
+                    <button class="nav-btn active" onclick="switchFeed('myNews', this)">📝 My News</button>
+                    <button class="nav-btn" onclick="switchFeed('globalFeed', this)">🌍 Global Feed</button>
                 </div>
 
                 <!-- News Articles Display -->
@@ -867,13 +867,13 @@
         }
 
         // Switch between feeds
-        function switchFeed(feedType) {
+        function switchFeed(feedType, buttonElement) {
             currentFeed = feedType;
 
             // Update active button
             const navButtons = document.querySelectorAll('.nav-btn');
             navButtons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            buttonElement.classList.add('active');
 
             loadNews();
         }
